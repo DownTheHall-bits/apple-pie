@@ -1042,25 +1042,19 @@
                 { client: "Liteco", text: "Rescriere titluri și meta descrieri (homepage + categorii principale)", freqType: "future", targetDate: "2026-11-14" },
                 { client: "Liteco", text: "Reel 1 — 15 ani, livrare locală", freqType: "future", targetDate: "2026-11-16" },
                 { client: "Liteco", text: "Audit & îmbunătățiri email (gamification discount pe volum)", freqType: "future", targetDate: "2026-11-18" },
-                { client: "Liteco", text: "Optimizare profil Google Business + colectare recenzii", freqType: "monthly", timesPerMonth: 4 },
-                { client: "Liteco", text: "Postări social media (restart)", freqType: "monthly", timesPerMonth: 8 },
                 { client: "Liteco", text: "Audit tehnic (indexare, sitemap, robots.txt, acces crawlere AI)", freqType: "future", targetDate: "2026-11-21" },
                 { client: "Liteco", text: "Reel 2", freqType: "future", targetDate: "2026-11-23" },
                 { client: "Liteco", text: "Reel 3", freqType: "future", targetDate: "2026-11-30" },
 
-                // Green Nature Landscape — scop din contract (postare + reclame social), 600 lei/lună
-                { client: "Green Nature Landscape", text: "Postări social media (poze/video)", freqType: "monthly", timesPerMonth: 4 },
-                { client: "Green Nature Landscape", text: "Gestionare reclame social media", freqType: "monthly", timesPerMonth: 2 },
+                // Green Nature Landscape — din 09.12.2026 în WEEKLY_SCHEDULE (2 postări/săptămână + Google Business joia); reclamele oprite
 
                 // A Better Job — niciun document de scop găsit; draft de pornire
-                { client: "A Better Job", text: "[Draft] Postare job nou / actualizare anunț", freqType: "monthly", timesPerMonth: 4 },
-                { client: "A Better Job", text: "[Draft] Articol blog / ghid pentru candidați (SEO)", freqType: "monthly", timesPerMonth: 2 },
+                { client: "A Better Job", text: "Postare zilnică cu joburi abetterjob.nl", freqType: "daily" }, // zilnic din 09.12.2026
+                { client: "A Better Job", text: "Articol nou pe blog (ghid pentru candidați, SEO)", freqType: "specific", selectedDays: ["Tue", "Fri"] }, // 2/săptămână + social kit din 09.12.2026
                 { client: "A Better Job", text: "[Draft] Follow-up / outreach candidați", freqType: "monthly", timesPerMonth: 4 },
 
                 // DSG Consulting — scop din contract (postare + reclame social), 1000 lei/lună
-                { client: "DSG Consulting", text: "Postări social media (poze/video)", freqType: "monthly", timesPerMonth: 8 },
-                { client: "DSG Consulting", text: "Gestionare & optimizare reclame social media", freqType: "monthly", timesPerMonth: 4 },
-                { client: "DSG Consulting", text: "Raport lunar performanță campanii", freqType: "monthly", timesPerMonth: 1 },
+                { client: "DSG Consulting", text: "Postări social media (poze/video)", freqType: "specific", selectedDays: ["Wed", "Fri"] }, // 2/săptămână din 09.12.2026
 
                 // Med Tech Distributions — din "MTD - plan de continut noiembrie 2026" (linia MT Distributions)
                 { client: "Med Tech Distributions", text: "Articol pilon — îngrijirea plăgii, etape", freqType: "future", targetDate: "2026-11-13" },
@@ -1079,8 +1073,9 @@
                 { client: "MTD Service", text: "Verificarea prizei de pământ (PRAM) în clinici (+ verificare ANRE)", freqType: "future", targetDate: "2026-11-20" },
                 { client: "MTD Service", text: "Console și rampe de fluide medicale: semne că au nevoie de service", freqType: "once" },
 
-                // Down The Hall — intern, cerut de Liviu 12.11.2026
-                { client: "Down The Hall", text: "Articol nou pe blog", freqType: "specific", selectedDays: ["Wed"] }
+                // Down The Hall — intern, cerut de Liviu 12.11.2026; din 09.12.2026 de două ori
+                // pe săptămână, luni și joi (vezi WEEKLY_SCHEDULE mai jos)
+                { client: "Down The Hall", text: "Articol nou pe blog", freqType: "specific", selectedDays: ["Mon", "Thu"] }
             ]
         };
 
@@ -1091,13 +1086,29 @@
         // video verification, then recurring social posting. Posting cadence (8x/month)
         // was proposed as a default and accepted; adjust freely in the app if it changes.
         const DECEMBER_PLAN_SEED = {
-            clients: ["Project Care HR"],
+            clients: ["Project Care HR", "Liteco"],
             tasks: [
+                // Liteco — din „Liteco – calendar de conținut, decembrie 2026”, versiunea 2 (26.11.2026),
+                // adăugat 09.12.2026: doar postările de la 10 decembrie încolo (1–4 erau deja în urmă).
+                // Facebook/Instagram/LinkedIn, frame-urile Liteco; prețurile se verifică pe site înainte.
+                { client: "Liteco", text: "Confirmă cu Liteco: produsul din campanie + preț (postarea 5), prima zi de livrări din ianuarie, km/comenzi 2026, link recenzie Google", freqType: "future", targetDate: "2026-12-09" },
+                { client: "Liteco", text: "Postare 5 (FB, IG, LinkedIn): Produsul săptămânii, produsul din campanie", freqType: "future", targetDate: "2026-12-10" },
+                { client: "Liteco", text: "Reclamă test postarea 5 (100–150 lei, 7 zile), dacă bugetul e aprobat", freqType: "future", targetDate: "2026-12-10" },
+                { client: "Liteco", text: "Postare 6 (FB, IG + Story): Culise, dimineața din depozit", freqType: "future", targetDate: "2026-12-11" },
+                { client: "Liteco", text: "Postare 7 (LinkedIn, FB): Pentru cine lucrăm, instituții publice (SICAP)", freqType: "future", targetDate: "2026-12-15" },
+                { client: "Liteco", text: "Postare 8 (FB, IG): Produsul săptămânii, cafea Tchibo Caffé Crema Intense 1 kg", freqType: "future", targetDate: "2026-12-17" },
+                { client: "Liteco", text: "Postare 9 (FB, IG, LinkedIn, Story): Programul de sărbători", freqType: "future", targetDate: "2026-12-18" },
+                { client: "Liteco", text: "Google Business Profile: ore speciale de sărbători (închis 24 dec – 3 ian)", freqType: "future", targetDate: "2026-12-18" },
+                { client: "Liteco", text: "Postare 10 (FB, IG, LinkedIn): Pentru cine lucrăm, HoReCa, stocul pentru Revelion", freqType: "future", targetDate: "2026-12-22" },
+                { client: "Liteco", text: "Postare 11 (FB, IG, LinkedIn): Crăciun fericit, poză reală cu echipa", freqType: "future", targetDate: "2026-12-23" },
+                { client: "Liteco", text: "Postare 12 (FB, IG, LinkedIn): Produsul săptămânii, hârtie copiator Mondi (programată)", freqType: "future", targetDate: "2026-12-28" },
+                { client: "Liteco", text: "Postare 13 (FB, IG, LinkedIn): Mulțumim pentru 2026 + rugămintea de recenzie (programată)", freqType: "future", targetDate: "2026-12-30" },
+
                 { client: "Project Care HR", text: "Creare/configurare pagină Facebook", freqType: "future", targetDate: "2026-12-01" },
                 { client: "Project Care HR", text: "Creare/configurare pagină Instagram", freqType: "future", targetDate: "2026-12-01" },
                 { client: "Project Care HR", text: "Creare/configurare pagină LinkedIn (company page)", freqType: "future", targetDate: "2026-12-02" },
                 { client: "Project Care HR", text: "Verificare Google Business Profile prin video", freqType: "future", targetDate: "2026-12-03" },
-                { client: "Project Care HR", text: "Postări social media (Facebook + Instagram + LinkedIn)", freqType: "monthly", timesPerMonth: 8 }
+                { client: "Project Care HR", text: "Postări social media (Facebook + Instagram + LinkedIn)", freqType: "specific", selectedDays: ["Tue", "Fri"] } // 2/săptămână din 09.12.2026
             ]
         };
 
@@ -1162,8 +1173,97 @@
             importMonthlyPlans(["Liteco", "MTD Service"], true);
             // Auto-import Project Care HR's December plan the same way, once approved
             // (25.11.2026). Safe to leave running on every load.
-            importMonthlyPlans(["Project Care HR"], true, DECEMBER_PLAN_SEED);
+            importMonthlyPlans(["Project Care HR", "Liteco"], true, DECEMBER_PLAN_SEED);
+            // Programul săptămânal cerut de Liviu pe 09.12.2026 (vezi WEEKLY_SCHEDULE).
+            applyWeeklySchedule();
         });
+
+        // ---- Program săptămânal (09.12.2026) ----
+        // Taskuri care se repetă în zile fixe ale săptămânii (sau zilnic, cu daily: true). La fiecare încărcare:
+        // creează clientul și task-ul dacă lipsesc, iar dacă task-ul există cu alt program
+        // (ex. Monthly Plan 8/lună sau altă zi), îl mută pe zilele de aici. Când programul
+        // e deja cel corect, nu face nimic.
+        const WEEKLY_SCHEDULE = [
+            { client: "Down The Hall", text: "Articol nou pe blog", days: ["Mon", "Thu"] },               // 2 articole/săptămână pe downthehall.eu
+            { client: "Project Care HR", text: "Postări social media (Facebook + Instagram + LinkedIn)", days: ["Tue", "Fri"] }, // 2/săptămână
+            { client: "DSG Consulting", text: "Postări social media (poze/video)", days: ["Wed", "Fri"] }, // 2/săptămână
+            { client: "Urban 76", text: "Postări social media", days: ["Mon", "Thu"] },                    // 2/săptămână
+            // A Better Job: 2 articole de blog/săptămână, fiecare cu social kit. Task-ul draft din
+            // seed-ul de noiembrie („[Draft] Articol blog / ghid pentru candidați (SEO)”, 2/lună)
+            // e redenumit și mutat aici, ca să nu apară de două ori.
+            { client: "A Better Job", text: "Articol nou pe blog (ghid pentru candidați, SEO)", days: ["Tue", "Fri"],
+              renameFrom: "[Draft] Articol blog / ghid pentru candidați (SEO)" },
+            { client: "A Better Job", text: "Social kit pentru articolul de blog", days: ["Tue", "Fri"] },
+            // A Better Job: postare zilnică cu joburi de pe abetterjob.nl (înlocuiește draftul 4/lună)
+            { client: "A Better Job", text: "Postare zilnică cu joburi abetterjob.nl", daily: true,
+              renameFrom: "[Draft] Postare job nou / actualizare anunț" },
+            // Med Tech Distributions și MTD Service: 2 articole de blog + 3 postări pe săptămână
+            { client: "Med Tech Distributions", text: "Articol nou pe blog", days: ["Mon", "Wed"] },
+            { client: "Med Tech Distributions", text: "Postare social media", days: ["Mon", "Wed", "Fri"] },
+            { client: "MTD Service", text: "Articol nou pe blog", days: ["Tue", "Thu"] },
+            { client: "MTD Service", text: "Postare social media", days: ["Mon", "Wed", "Fri"] },
+            // Green Nature Landscape: 2 postări pe săptămână; joia și optimizarea profilului Google Business
+            { client: "Green Nature Landscape", text: "Postări social media (poze/video)", days: ["Tue", "Thu"] },
+            { client: "Green Nature Landscape", text: "Optimizare profil Google Business", days: ["Thu"] },
+            // Review săptămânal la toți clienții, miercurea: audit SEO/GEO/AIO cu nota comparată
+            // cu săptămânile trecute (skill-urile seo-analyst / dth-ai-visibility-check).
+            ...["Liteco", "Green Nature Landscape", "A Better Job", "DSG Consulting", "Med Tech Distributions",
+                "MTD Service", "Down The Hall", "Project Care HR", "Urban 76"].map(c => (
+                { client: c, text: "Review săptămânal: audit SEO/GEO/AIO, nota față de săptămânile trecute", days: ["Wed"] }))
+        ];
+
+        // Taskuri oprite pe 09.12.2026 (nu fac parte din planul nou). Le scoatem din listă dacă
+        // există; ce a fost bifat rămâne în Archive. Le-am scos și din seed-uri, ca să nu revină.
+        const STOPPED_TASKS = [
+            { client: "Liteco", text: "Optimizare profil Google Business + colectare recenzii" },
+            { client: "Liteco", text: "Postări social media (restart)" },
+            { client: "Green Nature Landscape", text: "Gestionare reclame social media" },
+            { client: "DSG Consulting", text: "Gestionare & optimizare reclame social media" },
+            { client: "DSG Consulting", text: "Raport lunar performanță campanii" }
+        ];
+
+        function applyWeeklySchedule() {
+            let changed = false;
+            STOPPED_TASKS.forEach(item => {
+                const client = clients.find(c => c.name.trim().toLowerCase() === item.client.toLowerCase());
+                if (!client) return;
+                const before = tasks.length;
+                tasks = tasks.filter(x => !(x.assignment == client.id && x.text.trim().toLowerCase() === item.text.toLowerCase()));
+                if (tasks.length !== before) changed = true;
+            });
+            WEEKLY_SCHEDULE.forEach(item => {
+                let client = clients.find(c => c.name.trim().toLowerCase() === item.client.toLowerCase());
+                if (!client) {
+                    client = { id: Date.now() + Math.floor(Math.random() * 100000), name: item.client };
+                    clients.push(client);
+                    changed = true;
+                }
+                let t = tasks.find(x => x.assignment == client.id && x.text.trim().toLowerCase() === item.text.toLowerCase());
+                if (!t && item.renameFrom) {
+                    t = tasks.find(x => x.assignment == client.id && x.text.trim().toLowerCase() === item.renameFrom.toLowerCase());
+                    if (t) { t.text = item.text; changed = true; }
+                }
+                if (!t) {
+                    tasks.push({
+                        id: Date.now() + Math.floor(Math.random() * 100000),
+                        text: item.text, assignment: client.id, freqType: item.daily ? 'daily' : 'specific', selectedDays: item.daily ? [] : item.days.slice(),
+                        targetDate: null, timesPerMonth: null, completed: false, timestamp: null, postponedDate: null, completedDates: []
+                    });
+                    changed = true;
+                    return;
+                }
+                const same = item.daily ? t.freqType === 'daily'
+                    : t.freqType === 'specific' && Array.isArray(t.selectedDays)
+                      && t.selectedDays.length === item.days.length && item.days.every(d => t.selectedDays.includes(d));
+                if (same) return;
+                t.freqType = item.daily ? 'daily' : 'specific';
+                t.selectedDays = item.daily ? [] : item.days.slice();
+                t.targetDate = null;
+                t.timesPerMonth = null;
+                changed = true;
+            });
+            if (changed) saveToSheets();
+        }
     </script>
 </body>
 </html>
