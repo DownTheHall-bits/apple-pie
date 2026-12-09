@@ -1079,8 +1079,9 @@
                 { client: "MTD Service", text: "Verificarea prizei de pământ (PRAM) în clinici (+ verificare ANRE)", freqType: "future", targetDate: "2026-11-20" },
                 { client: "MTD Service", text: "Console și rampe de fluide medicale: semne că au nevoie de service", freqType: "once" },
 
-                // Down The Hall — intern, cerut de Liviu 12.11.2026
-                { client: "Down The Hall", text: "Articol nou pe blog", freqType: "specific", selectedDays: ["Wed"] }
+                // Down The Hall — intern, cerut de Liviu 12.11.2026; din 09.12.2026 de două ori
+                // pe săptămână, luni și joi (vezi blogArticlesMonThu mai jos)
+                { client: "Down The Hall", text: "Articol nou pe blog", freqType: "specific", selectedDays: ["Mon", "Thu"] }
             ]
         };
 
@@ -1163,7 +1164,27 @@
             // Auto-import Project Care HR's December plan the same way, once approved
             // (25.11.2026). Safe to leave running on every load.
             importMonthlyPlans(["Project Care HR"], true, DECEMBER_PLAN_SEED);
+            // Down The Hall: două articole de blog pe săptămână, luni și joi (cerut de Liviu
+            // 09.12.2026). Adaugă task-ul dacă lipsește, apoi mută-l de pe miercuri pe luni + joi.
+            importMonthlyPlans(["Down The Hall"], true);
+            blogArticlesMonThu();
         });
+
+        function blogArticlesMonThu() {
+            const dth = clients.find(c => c.name.trim().toLowerCase() === 'down the hall');
+            if (!dth) return;
+            const t = tasks.find(x => x.assignment == dth.id && x.text.trim().toLowerCase() === 'articol nou pe blog');
+            if (!t) return;
+            const want = ['Mon', 'Thu'];
+            const same = t.freqType === 'specific' && Array.isArray(t.selectedDays)
+                && t.selectedDays.length === want.length && want.every(d => t.selectedDays.includes(d));
+            if (same) return;
+            t.freqType = 'specific';
+            t.selectedDays = want;
+            t.targetDate = null;
+            t.timesPerMonth = null;
+            saveToSheets();
+        }
     </script>
 </body>
 </html>
